@@ -1,0 +1,77 @@
+@media (min-width: 768px) {
+    .msg-generating[data-studio-progress] {
+        display:grid;
+        grid-template-columns:1fr auto;
+        gap:11px 16px;
+        align-items:center;
+        padding:18px 20px 20px;
+    }
+    .msg-generating[data-studio-progress] .msg-gen-label {
+        color:var(--text);
+        font-size:14px;
+        line-height:20px;
+        font-weight:500;
+    }
+    .msg-generating[data-studio-progress] .gen-pct {
+        grid-column:2;
+        grid-row:1;
+        color:var(--text);
+        font-size:14px;
+        font-weight:600;
+        line-height:20px;
+    }
+    .msg-generating[data-studio-progress] .gen-track {
+        grid-column:1 / -1;
+        height:7px;
+        background:rgba(168,162,191,.22);
+        border-radius:6px;
+    }
+    .msg-generating[data-studio-progress] .gen-fill {
+        border-radius:inherit;
+        background:var(--accent);
+        transition:width .25s ease-out;
+    }
+    .msg-generating[data-studio-progress] .gen-spinner[hidden] {display:none}
+    .msg-ai-card[data-issue-level="error"] .msg-gen-label {font-size:14px;color:var(--text)}
+    .canvas-video-meter {
+        display:grid;
+        grid-template-columns:minmax(0,1fr) auto;
+        align-items:center;
+        gap:10px;
+        font-size:14px;
+        font-weight:500;
+        line-height:20px;
+        width:82%;
+        max-width:240px;
+    }
+    .canvas-video-meter .canvas-node-loading-label {font:inherit;text-align:left}
+    .canvas-video-meter .canvas-node-progress-percent {
+        position:static;
+        font:inherit;
+        font-weight:600;
+        font-variant-numeric:tabular-nums;
+        width:auto;
+    }
+    .canvas-video-meter .canvas-node-progress-track {
+        grid-column:1 / -1;
+        height:7px;
+        width:100%;
+        border-radius:6px;
+        overflow:hidden;
+    }
+    .canvas-video-meter .canvas-node-progress-track > span {
+        display:block;
+        height:100%;
+        border-radius:inherit;
+        transition:width .25s ease-out;
+    }
+    .canvas-video-meter[data-indefinite] {display:flex;justify-content:center;flex-wrap:wrap}
+    .canvas-video-meter[data-indefinite] .canvas-node-loading-label {text-align:center}
+    .canvas-video-meter[data-indefinite] .canvas-node-loading-ring {width:18px;height:18px;border-width:2px}
+}
+@media (prefers-reduced-motion: reduce) {
+    .canvas-video-meter .canvas-node-progress-track>span, .msg-generating[data-studio-progress] .gen-fill {
+        transition:none;
+        animation:none;
+    }
+}

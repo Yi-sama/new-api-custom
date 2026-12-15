@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN" class="font-sans">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="一个无限画布创作工具" />
+        <link rel="icon" href="/video-canvas/logo.svg" />
+        <title>无限画布</title>
+        <link rel="stylesheet" href="/video-canvas/canvas-tabs.css" />
+        <script defer src="/video-canvas/canvas-tabs.js"></script>
+        <script>
+            try {
+                var s = JSON.parse(localStorage.getItem("infinite-canvas:theme_store") || "{}");
+                var t = s.state && s.state.theme === "light" ? "light" : "dark";
+                document.documentElement.classList.toggle("dark", t === "dark");
+                document.documentElement.style.colorScheme = t;
+            } catch (e) {}
+        </script>
+      <meta name="studio-canvas-prewarm" content="studio-app-video-profile-45f9665d1ec16f45167072c13b1486ba67641a59d4939d1165fdbb89d86d4f99.js studio-store-video-profile-01679e82045df05f9e65bafc619b8ac7759de3a5407e85f21e7d4a30ff022913.js app-DyMoyy8R.css">
+      <script type="importmap">{"imports":{"/video-canvas/history-source-dist-20261124-r1/app-Bs7xdifU.js":"/video-canvas/history-source-dist-20261124-r1/studio-app-video-profile-45f9665d1ec16f45167072c13b1486ba67641a59d4939d1165fdbb89d86d4f99.js","/video-canvas/history-source-dist-20261124-r1/index-BYAO22kP.js":"/video-canvas/history-source-dist-20261124-r1/index-image-grid-062eb571ed081a67ad96855e94797a27c691701dce3b733e07155e1c9ffada59.js","/video-canvas/history-source-dist-20261124-r1/project-LJfrpf9O.js":"/video-canvas/history-source-dist-20261124-r1/studio-quote-691bda9d4e555e34e1527fb6affca35ca9d590526c55c52b21226a9d321a1112.js","/video-canvas/history-source-dist-20261124-r1/studio-library-B87ySCxE.js":"/video-canvas/history-source-dist-20261124-r1/studio-library-menu-scope-3db2365d877bb56c88de25edf83e013060c0946bcdf5b9445e88179db85c8091.js","/video-canvas/history-source-dist-20261124-r1/use-theme-store-BrDbkktA.js":"/video-canvas/history-source-dist-20261124-r1/studio-store-video-profile-01679e82045df05f9e65bafc619b8ac7759de3a5407e85f21e7d4a30ff022913.js","/video-canvas/history-source-dist-20261124-r1/image-settings-panel-BOdqbL2e.js":"/video-canvas/history-source-dist-20261124-r1/studio-image-panel-video-profile-12025e3b45e198a20d75642ec69ac4f434468099a05cf701d32db1954ac615c4.js","/video-canvas/history-source-dist-20261124-r1/image-CLlr_bGK.js":"/video-canvas/history-source-dist-20261124-r1/studio-generation-video-profile-8c6a14ef3ae5a54265c32fcbfda15bfac91475c1db74b1c185cc19808050f65d.js","/video-canvas/history-source-dist-20261124-r1/canvas-script-breakdown-dialog-ClgNZN7n.js":"/video-canvas/history-source-dist-20261124-r1/studio-canvas-config-video-profile-f34de1d58eedb755765f5a48a9206c2f25909de4cff0511d85d8ac5636876456.js","/video-canvas/history-source-dist-20261124-r1/app-image-grid-bee533a57581d42629f0bb7f65047bfd79df29259374bc27d264590d150dc56f.js":"/video-canvas/history-source-dist-20261124-r1/studio-app-video-profile-45f9665d1ec16f45167072c13b1486ba67641a59d4939d1165fdbb89d86d4f99.js","/video-canvas/history-source-dist-20261124-r1/asset-picker-modal-BQBg_hHW.js":"/video-canvas/history-source-dist-20261124-r1/studio-picker-video-profile-1dded1daf13ae0d0295b275e98d7b25162d3e4a12bda9876b93eefe1bac231a8.js","/video-canvas/history-source-dist-20261124-r1/project-image-grid-14415cf384bbe993583a942665953d07e3a016de9995f4f985e8cc3252b78566.js":"/video-canvas/history-source-dist-20261124-r1/studio-quote-691bda9d4e555e34e1527fb6affca35ca9d590526c55c52b21226a9d321a1112.js","/video-canvas/history-source-dist-20261124-r1/studio-jobs-Ckt0xKbN.js":"/video-canvas/history-source-dist-20261124-r1/studio-jobs-contact-admin-8418e9b6f3a8ff3735ae34c11b641845fd417b517ad95618c20e2938bab615c3.js","/video-canvas/history-source-dist-20261124-r1/studio-library-asset-polish-2c2345e00e380986d961188db70075959cb91595b4c2bc2ec9f8ab9a9d91c6de.js":"/video-canvas/history-source-dist-20261124-r1/studio-library-menu-scope-3db2365d877bb56c88de25edf83e013060c0946bcdf5b9445e88179db85c8091.js"}}</script>
+      <script type="module" crossorigin src="/video-canvas/history-source-dist-20261124-r1/index-image-grid-062eb571ed081a67ad96855e94797a27c691701dce3b733e07155e1c9ffada59.js"></script>
+    </head>
+    <body class="bg-background text-foreground antialiased">
+        <div id="root"></div>
+        <script src="/video-canvas/config.js"></script>
+    </body>
+</html>

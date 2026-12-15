@@ -1,0 +1,12 @@
+.msg-ai-card-top.warning { background: #d5ad48; opacity: .75; }
+.studio-issue-node { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 100%; max-height: 100%; overflow: auto; padding: 14px; font-size: 12px; text-align: center; }
+.studio-issue-node p { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+[data-studio-issue=warning] > strong, [data-studio-issue=warning] > div:first-child > svg { color: #cda544; }
+[data-studio-issue=error] > strong, [data-studio-issue=error] > div:first-child > svg { color: var(--destructive, #e16a6a); }
+.studio-issue-action { display: inline-flex; align-items: center; gap: 6px; border: 1px solid currentColor; border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+.studio-issue-action svg { width: 14px; height: 14px; }
+.studio-issue-details { width: 100%; min-width: 0; margin-top: 8px; font-size: 12px; text-align: left; }
+.studio-issue-details summary { cursor: pointer; opacity: .75; }
+.studio-issue-details pre { max-height: 160px; margin: 8px 0 0; padding: 8px; border: 1px solid currentColor; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; font-size: 11px; line-height: 1.5; user-select: text; }
+[data-generation-failure] .studio-issue-details summary { line-height: 1.6; }
+[data-generation-failure] section + section { margin-top: 12px; }

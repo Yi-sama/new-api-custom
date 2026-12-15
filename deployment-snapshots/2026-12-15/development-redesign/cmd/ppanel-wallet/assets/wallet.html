@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>消费明细 | Yisama VPN</title>
+  <link rel="stylesheet" href="/wallet/assets/app.css">
+  <script src="/wallet/assets/wallet.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/"><img src="/wallet/assets/logo.png" alt="" width="32" height="32">Yisama VPN</a><nav class="actions"><a href="/#/subscribe">订阅管理</a><a href="/#/wallet">余额管理</a></nav></header>
+  <main>
+    <div class="heading"><h1>消费明细</h1><button id="refresh" type="button" title="刷新余额" aria-label="刷新余额">&#8635;</button></div>
+    <p id="identity" class="muted">正在验证登录...</p>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="signed-out" hidden><div class="actions"><a href="/wallet/login">使用 NewAPI 登录</a><a href="/">登录已有 VPN 账户</a></div></section>
+    <section id="unbound" hidden><h2>NewAPI 账户</h2><button id="link" type="button">绑定 NewAPI 账户</button></section>
+    <section id="bound" hidden>
+      <div class="heading"><h2>余额</h2><span id="phase" class="state"></span></div>
+      <dl class="balances">
+        <div><dt>CNY</dt><dd id="available">-</dd></div>
+      </dl>
+      <div class="actions"><a id="topup" href="#" rel="noreferrer">充值</a><a href="/#/subscribe">购买套餐</a></div>
+    </section>
+    <section><h2>流量消费</h2><div class="table-scroll"><table><thead><tr><th>时间</th><th>计费方式</th><th>上传</th><th>下载</th><th>套餐用量</th><th>余额用量</th><th>超额上报（不扣余额）</th><th>消费 / CNY</th><th>流水号</th></tr></thead><tbody id="usage"><tr><td colspan="9">正在加载消费记录...</td></tr></tbody></table></div><button id="more" type="button" class="secondary" hidden>加载更早记录</button></section>
+  </main>
+</body>
+</html>

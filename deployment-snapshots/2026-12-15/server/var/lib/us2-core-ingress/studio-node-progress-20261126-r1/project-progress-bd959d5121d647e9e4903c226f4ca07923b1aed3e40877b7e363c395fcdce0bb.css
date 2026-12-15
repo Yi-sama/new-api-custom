@@ -1,0 +1,47 @@
+@media(max-width:639px){[data-script-overview] [data-canvas-viewport]{overflow:clip}[data-workbench-surface] .workbench-head-slot>div:first-child{flex-wrap:wrap;height:auto;padding:4px 8px;gap:2px 8px}[data-workbench-surface] .workbench-head-slot>div:first-child>div{max-width:100%}[data-workbench-surface] .workbench-zoom-slot>div:first-child{bottom:62px;left:8px}[data-workbench-surface] [data-canvas-bottom-toolbar]{left:8px!important;right:8px!important;bottom:8px}}
+
+.canvas-node-progress {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    width: min(42%, 112px);
+    height: 3px;
+    transform: translateX(-50%);
+    overflow: hidden;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.canvas-node-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.canvas-node-progress:not([aria-valuenow]) > span {
+    width: 38%;
+    margin-inline: auto;
+    opacity: 0.75;
+}
+
+.canvas-node-progress-value {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 6px);
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .canvas-node-progress[aria-valuenow] > span {
+        transition: width 180ms ease-out;
+    }
+
+    .canvas-node-progress:not([aria-valuenow]) > span {
+        animation: canvas-node-progress-wait 1.4s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes canvas-node-progress-wait {
+    to { opacity: 0.38; }
+}

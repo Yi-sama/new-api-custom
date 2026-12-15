@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>授权共享钱包 | NewAPI</title>
+  <link rel="stylesheet" href="/vpn-connect/assets/app.css">
+  <script src="/vpn-connect/assets/connect.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/"><img src="/vpn-connect/assets/logo.png" alt="" width="32" height="32">NewAPI</a><a href="/">返回账户</a></header>
+  <main class="consent">
+    <h1 id="title">授权 VPN 共享钱包</h1>
+    <p id="message" role="status" aria-live="polite">正在验证浏览器登录...</p>
+    <dl class="account-details"><div><dt>NewAPI 账户</dt><dd id="account">-</dd></div><div><dt>VPN 账户编号</dt><dd id="ppanel">-</dd></div></dl>
+    <p>绑定后，VPN 和 NewAPI 共用账户余额。可在原版订阅管理中切换计费方式：按量付费为 1 元 / 10 GiB；订阅付费只消耗套餐，耗尽后停用，不自动扣余额。账户绑定后不可自行更换。</p>
+    <div class="actions"><button id="authorize" type="button" disabled>确认绑定并授权</button><a id="cancel" href="/">取消</a></div>
+    <p><a id="login" href="/sign-in">登录 NewAPI 账户</a></p>
+  </main>
+</body>
+</html>

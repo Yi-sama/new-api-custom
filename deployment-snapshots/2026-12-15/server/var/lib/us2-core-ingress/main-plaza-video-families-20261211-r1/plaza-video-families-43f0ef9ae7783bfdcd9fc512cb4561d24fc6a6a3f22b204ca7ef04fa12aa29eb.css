@@ -1,0 +1,5 @@
+.dr__video-family { margin: 24px 0; min-width: 0; overflow-x: auto; }
+.dr__video-family label { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.dr__video-family select { min-width: 100px; max-width: 100%; padding: 8px 12px; border: 1px solid #555; border-radius: 4px; background: #17171a; color: #f0f0f0; font: inherit; }
+.dr__video-family table { width: 100%; margin-top: 16px; }
+.dr__video-family td code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; font-size: 12px; }

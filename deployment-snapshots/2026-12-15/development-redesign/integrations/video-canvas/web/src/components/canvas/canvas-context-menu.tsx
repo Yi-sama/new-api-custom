@@ -1,0 +1,68 @@
+import { useEffect, useLayoutEffect, useRef } from "react";
+import type { ReactNode } from "react";
+import { BetweenHorizontalStart, Copy, GalleryHorizontalEnd, GalleryHorizontal, Group, Library, Plus, RotateCw, Trash2, Ungroup } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+import { canvasThemes } from "@/lib/canvas-theme";
+import { useThemeStore } from "@/stores/use-theme-store";
+import type { ContextMenuState } from "@/types/canvas";
+import type { VideoFramePosition } from "@/lib/canvas/canvas-video-frame";
+
+export function CanvasNodeContextMenu({ menu, canCaptureVideoFrame, canGroup, canUngroup, copyLabel, duplicateLabel, onClose, onCaptureVideoFrame, onCopyContent, onDuplicate, onRegenerate, onSaveSharedAsset, onGroup, onUngroup, onDelete }: { menu: ContextMenuState; canCaptureVideoFrame: boolean; canGroup?: boolean; canUngroup?: boolean; copyLabel?: string; duplicateLabel?: string; onClose: () => void; onCaptureVideoFrame: (position: VideoFramePosition) => void; onCopyContent: () => void; onDuplicate: () => void; onRegenerate?: { label: string; run: () => void }; onSaveSharedAsset?: () => void; onGroup?: () => void; onUngroup?: () => void; onDelete: () => void }) {
+    const { t } = useTranslation();
+    const theme = canvasThemes[useThemeStore((state) => state.theme)];
+    const menuRef = useRef<HTMLDivElement>(null);
+
+    useLayoutEffect(() => {
+        const element = menuRef.current;
+        if (!element) return;
+        element.style.left = `${Math.max(4, Math.min(menu.x, window.innerWidth - element.offsetWidth - 4))}px`;
+        element.style.top = `${Math.max(4, Math.min(menu.y, window.innerHeight - element.offsetHeight - 4))}px`;
+    }, [menu, copyLabel, duplicateLabel, onRegenerate, onSaveSharedAsset]);
+
+    useEffect(() => {
+        const close = (event: PointerEvent) => {
+            const target = event.target;
+            if (target instanceof Element && target.closest(".ant-popover")) return;
+            onClose();
+        };
+        window.addEventListener("pointerdown", close);
+        return () => window.removeEventListener("pointerdown", close);
+    }, [onClose]);
+
+    return (
+        <div
+            ref={menuRef}
+            className="fixed z-[80] max-h-[calc(100vh-8px)] min-w-44 overflow-y-auto rounded-xl border py-1 shadow-2xl"
+            style={{ left: menu.x, top: menu.y, background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+            onPointerDown={(event) => event.stopPropagation()}
+        >
+            {onRegenerate ? <MenuButton icon={<RotateCw className="size-4" />} label={onRegenerate.label} onClick={onRegenerate.run} /> : null}
+            {onSaveSharedAsset ? <MenuButton icon={<Library className="size-4" />} label={t("canvas.nodeActions.saveSharedAsset")} onClick={onSaveSharedAsset} /> : null}
+            {canCaptureVideoFrame ? (
+                <>
+                    <MenuButton icon={<BetweenHorizontalStart className="size-4" />} label={t("canvas.videoFrames.first")} onClick={() => onCaptureVideoFrame("first")} />
+                    <MenuButton icon={<GalleryHorizontalEnd className="size-4" />} label={t("canvas.videoFrames.last")} onClick={() => onCaptureVideoFrame("last")} />
+                    <MenuButton icon={<GalleryHorizontal className="size-4" />} label={t("canvas.videoFrames.current")} onClick={() => onCaptureVideoFrame("current")} />
+                    <div className="my-1 border-t" style={{ borderColor: theme.toolbar.border }} />
+                </>
+            ) : null}
+            {menu.type === "node" && canGroup ? <MenuButton icon={<Group className="size-4" />} label={t("canvas.nodeToolbar.group")} onClick={onGroup} /> : null}
+            {menu.type === "node" && canUngroup ? <MenuButton icon={<Ungroup className="size-4" />} label={t("canvas.nodeToolbar.ungroup")} onClick={onUngroup} /> : null}
+            {copyLabel ? <MenuButton icon={<Copy className="size-4" />} label={copyLabel} onClick={onCopyContent} /> : null}
+            {menu.type === "node" ? <MenuButton icon={<Plus className="size-4" />} label={duplicateLabel || t("canvas.controls.duplicate")} onClick={onDuplicate} /> : null}
+            <MenuButton icon={<Trash2 className="size-4" />} label={t("canvas.controls.delete")} onClick={onDelete} danger />
+        </div>
+    );
+}
+
+function MenuButton({ icon, label, onClick, danger = false }: { icon: ReactNode; label: string; onClick?: () => void; danger?: boolean }) {
+    const theme = canvasThemes[useThemeStore((state) => state.theme)];
+
+    return (
+        <button type="button" className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition-colors hover:opacity-80" style={{ color: danger ? "#f87171" : theme.node.text }} onClick={onClick}>
+            {icon}
+            <span>{label}</span>
+        </button>
+    );
+}

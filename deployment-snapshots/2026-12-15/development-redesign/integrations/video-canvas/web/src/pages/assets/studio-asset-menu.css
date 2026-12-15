@@ -1,0 +1,53 @@
+.sl-asset-menu .ant-dropdown-menu {
+    min-width: 172px;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.sl-asset-menu .ant-dropdown-menu .ant-dropdown-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.sl-asset-menu .ant-dropdown-menu .ant-dropdown-menu-item-icon {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    flex: 0 0 15px;
+    margin-inline-end: 0;
+    stroke-width: 1.7;
+}
+
+.sl-asset-menu .ant-dropdown-menu .ant-dropdown-menu-item-divider {
+    margin: 3px 4px;
+}
+
+.sl-heading.has-retention-hint {
+    margin-bottom: 18px;
+}
+
+.sl-retention-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 7px 0 0;
+    color: var(--sl-muted);
+    font-size: 12px;
+    line-height: 17px;
+}
+
+.sl-retention-hint svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    margin-top: 1px;
+    color: var(--sl-accent);
+    stroke-width: 1.7;
+}

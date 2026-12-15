@@ -1,0 +1,14 @@
+[data-generation-failure] { display:flex; flex-direction:column; width:100%; height:100%; min-height:0; padding:16px; border-radius:inherit }
+[data-generation-failure] > div:first-child { display:flex; align-items:center; gap:8px; border-bottom:1px solid; padding-bottom:10px }
+[data-generation-failure] > div:first-child > span { flex:1; min-width:0; font-size:14px; font-weight:600 }
+[data-generation-failure] > div:first-child > svg { width:16px; height:16px; flex:none; color:var(--destructive) }
+[data-generation-failure] button { display:grid; place-items:center; flex:none; width:28px; height:28px; border-radius:6px }
+[data-generation-failure] button svg { width:14px; height:14px }
+[data-generation-failure] button:hover { background:rgba(0,0,0,.05) }
+.dark [data-generation-failure] button:hover { background:rgba(255,255,255,.1) }
+[data-generation-failure] [data-canvas-no-zoom] { flex:1; min-height:0; padding-top:10px; overflow:auto; overscroll-behavior:contain; user-select:text; font-size:14px; line-height:1.625 }
+[data-generation-failure] p { white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 8px }
+[data-generation-failure] p:last-child { margin-bottom:0 }
+[data-generation-failure-locate] { position:absolute; right:12px; bottom:12px; z-index:40; display:grid; place-items:center; width:32px; height:32px; border-radius:6px; color:var(--destructive) }
+[data-generation-failure-locate] svg { width:16px; height:16px }
+[data-generation-failure-locate]:hover { opacity:.85 }

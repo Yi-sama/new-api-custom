@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN" class="font-sans">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="一个无限画布创作工具" />
+        <link rel="icon" href="/video-canvas/logo.svg" />
+        <title>无限画布</title>
+        <link rel="stylesheet" href="/video-canvas/canvas-tabs.css" />
+        <script defer src="/video-canvas/canvas-tabs.js"></script>
+        <script>
+            try {
+                var s = JSON.parse(localStorage.getItem("infinite-canvas:theme_store") || "{}");
+                var t = s.state && s.state.theme === "light" ? "light" : "dark";
+                document.documentElement.classList.toggle("dark", t === "dark");
+                document.documentElement.style.colorScheme = t;
+            } catch (e) {}
+        </script>
+      <meta name="studio-canvas-prewarm" content="app-Cgd6_x0W.js use-theme-store-Pg_3f_sa.js app-DyMoyy8R.css">
+      <script type="importmap">{"imports":{"/video-canvas/history-source-dist-20261124-r1/project-CeQUvSn8.js":"/video-canvas/history-source-dist-20261124-r1/project-resume-f2cf35545ec2d057b80bdd721f0179ea7dbb1e53e5847906486477693ddd22d9.js","/video-canvas/history-source-dist-20261124-r1/index-BGKKR0B-.js":"/video-canvas/history-source-dist-20261124-r1/index-resume-843b2aade2d066fda6ef78c27d50f7f0b3762d40df7fda13f602e0662861ec57.js"}}</script>
+      <script type="module" crossorigin src="/video-canvas/history-source-dist-20261124-r1/index-resume-843b2aade2d066fda6ef78c27d50f7f0b3762d40df7fda13f602e0662861ec57.js"></script>
+    </head>
+    <body class="bg-background text-foreground antialiased">
+        <div id="root"></div>
+        <script src="/video-canvas/config.js"></script>
+    </body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" class="font-sans">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="一个无限画布创作工具" />
+        <link rel="icon" href="/video-canvas/logo.svg" />
+        <title>无限画布</title>
+        <link rel="stylesheet" href="/video-canvas/canvas-tabs.css" />
+        <script defer src="/video-canvas/canvas-tabs.js"></script>
+        <script>
+            try {
+                var s = JSON.parse(localStorage.getItem("infinite-canvas:theme_store") || "{}");
+                var t = s.state && s.state.theme === "light" ? "light" : "dark";
+                document.documentElement.classList.toggle("dark", t === "dark");
+                document.documentElement.style.colorScheme = t;
+            } catch (e) {}
+        </script>
+      <meta name="studio-canvas-prewarm" content="studio-app-video-profile-45f9665d1ec16f45167072c13b1486ba67641a59d4939d1165fdbb89d86d4f99.js studio-store-video-profile-01679e82045df05f9e65bafc619b8ac7759de3a5407e85f21e7d4a30ff022913.js app-DyMoyy8R.css">
+      <link rel="stylesheet" href="/video-canvas/history-source-dist-20261124-r1/project-progress-percent-0955293de1f1108cf8ba7dba5b1d02a0a20c4f4e8d8371ef949e1ee43b3fa92e.css" />
+      <link rel="stylesheet" href="/video-canvas/history-source-dist-20261124-r1/studio-canvas-prompt-tools-7ecb53c1e052c557be0b38aed36f1dd9a7b12a3aab608091bfdfb90565254201.css" />
+      <link rel="stylesheet" href="/video-canvas/history-source-dist-20261124-r1/studio-canvas-failure-d60e61b97ec52998b1ba825f3d0fabb88b8b91f47cf920c7c4050373c8d60cd3.css" />
+      <script type="importmap">{"imports":{"/video-canvas/history-source-dist-20261124-r1/app-Bs7xdifU.js":"/video-canvas/history-source-dist-20261124-r1/studio-image-contract-app-9b640745b518fc5f87e4ce31edd48272a0e1c1d7ca4629fc25dc54909fddae88.js","/video-canvas/history-source-dist-20261124-r1/index-BYAO22kP.js":"/video-canvas/history-source-dist-20261124-r1/index-image-grid-062eb571ed081a67ad96855e94797a27c691701dce3b733e07155e1c9ffada59.js","/video-canvas/history-source-dist-20261124-r1/project-LJfrpf9O.js":"/video-canvas/history-source-dist-20261124-r1/studio-image-quantity-project-e844ffbc33d149e24f8029ca052782cdfb8f85e72a67c6dab98b28eb5cb81541.js","/video-canvas/history-source-dist-20261124-r1/studio-library-B87ySCxE.js":"/video-canvas/history-source-dist-20261124-r1/studio-library-menu-aligned-0c183e538bf8c02dfc8686ad2890376cc5b573e559549e2c2d87880a794ea1a8.js","/video-canvas/history-source-dist-20261124-r1/use-theme-store-BrDbkktA.js":"/video-canvas/history-source-dist-20261124-r1/studio-image-contract-store-936d075f3d12416f6b69e9479925367adf53325ee8751125a691ddabb30c6b90.js","/video-canvas/history-source-dist-20261124-r1/image-settings-panel-BOdqbL2e.js":"/video-canvas/history-source-dist-20261124-r1/studio-image-quantity-panel-727cb1b63381e75f56ae2db648bb4d9007b1581b52f3718548dee7f16e2c1f58.js","/video-canvas/history-source-dist-20261124-r1/image-CLlr_bGK.js":"/video-canvas/history-source-dist-20261124-r1/studio-image-quantity-generation-f3d76b7b2884895b8691c7baf5a05ac965dce4233777237e5a9beb0e7723699b.js","/video-canvas/history-source-dist-20261124-r1/canvas-script-breakdown-dialog-ClgNZN7n.js":"/video-canvas/history-source-dist-20261124-r1/studio-image-quantity-config-4ec790e47791dc2691e7840c5f127302e8f08079d6c6ff76897bc9d2298357fa.js","/video-canvas/history-source-dist-20261124-r1/app-image-grid-bee533a57581d42629f0bb7f65047bfd79df29259374bc27d264590d150dc56f.js":"/video-canvas/history-source-dist-20261124-r1/studio-image-contract-app-9b640745b518fc5f87e4ce31edd48272a0e1c1d7ca4629fc25dc54909fddae88.js","/video-canvas/history-source-dist-20261124-r1/asset-picker-modal-BQBg_hHW.js":"/video-canvas/history-source-dist-20261124-r1/studio-image-quantity-price-744f1ce19e5db49e6b6d4cf2186d5226e7c269f3f22e1fbfc1e7fa8730cc7c05.js","/video-canvas/history-source-dist-20261124-r1/project-image-grid-14415cf384bbe993583a942665953d07e3a016de9995f4f985e8cc3252b78566.js":"/video-canvas/history-source-dist-20261124-r1/studio-image-quantity-project-e844ffbc33d149e24f8029ca052782cdfb8f85e72a67c6dab98b28eb5cb81541.js","/video-canvas/history-source-dist-20261124-r1/studio-jobs-Ckt0xKbN.js":"/video-canvas/history-source-dist-20261124-r1/studio-jobs-failure-a0f6527c96f5460054c6f3946e4731c8991730a38fc5839721f9f9ddd574c12f.js","/video-canvas/history-source-dist-20261124-r1/studio-library-asset-polish-2c2345e00e380986d961188db70075959cb91595b4c2bc2ec9f8ab9a9d91c6de.js":"/video-canvas/history-source-dist-20261124-r1/studio-library-menu-aligned-0c183e538bf8c02dfc8686ad2890376cc5b573e559549e2c2d87880a794ea1a8.js"}}</script>
+      <script type="module" crossorigin src="/video-canvas/history-source-dist-20261124-r1/index-image-grid-062eb571ed081a67ad96855e94797a27c691701dce3b733e07155e1c9ffada59.js"></script>
+    </head>
+    <body class="bg-background text-foreground antialiased">
+        <div id="root"></div>
+        <script defer src="/video-canvas/studio-canvas-sync.js"></script>
+        <script src="/video-canvas/config.js"></script>
+    </body>
+</html>

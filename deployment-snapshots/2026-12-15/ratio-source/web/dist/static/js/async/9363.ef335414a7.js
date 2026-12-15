@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunknewapi_web=self.rspackChunknewapi_web||[]).push([[9363],{10110(e,n,s){s.r(n),s.d(n,{component:()=>u});var t=s(29403);let u=function(){return(0,t.useEffect)(()=>{window.location.replace("/studio/")},[]),null}}}]);

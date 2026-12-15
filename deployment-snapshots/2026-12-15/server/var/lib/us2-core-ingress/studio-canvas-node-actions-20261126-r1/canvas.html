@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN" class="font-sans">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="一个无限画布创作工具" />
+        <link rel="icon" href="/video-canvas/logo.svg" />
+        <title>无限画布</title>
+        <link rel="stylesheet" href="/video-canvas/canvas-tabs.css" />
+        <script defer src="/video-canvas/canvas-tabs.js"></script>
+        <script>
+            try {
+                var s = JSON.parse(localStorage.getItem("infinite-canvas:theme_store") || "{}");
+                var t = s.state && s.state.theme === "light" ? "light" : "dark";
+                document.documentElement.classList.toggle("dark", t === "dark");
+                document.documentElement.style.colorScheme = t;
+            } catch (e) {}
+        </script>
+      <meta name="studio-canvas-prewarm" content="app-actions-babc068988900a78103b50a7c70a992ca36f97ab950bea885e00d3d1614a0d04.js use-theme-store-BrDbkktA.js app-DyMoyy8R.css">
+      <script type="importmap">{"imports":{"/video-canvas/history-source-dist-20261124-r1/app-Bs7xdifU.js":"/video-canvas/history-source-dist-20261124-r1/app-actions-babc068988900a78103b50a7c70a992ca36f97ab950bea885e00d3d1614a0d04.js","/video-canvas/history-source-dist-20261124-r1/index-BYAO22kP.js":"/video-canvas/history-source-dist-20261124-r1/index-actions-325e64a0a5f446a53ad2f02bd02e37b0587478d5d43aaf8d703b1cfcc448f751.js","/video-canvas/history-source-dist-20261124-r1/project-LJfrpf9O.js":"/video-canvas/history-source-dist-20261124-r1/project-actions-255e94b022382ef63933748cd75eb09575dddc075f9a50adddcfdd6e890a88ff.js"}}</script>
+      <script type="module" crossorigin src="/video-canvas/history-source-dist-20261124-r1/index-actions-325e64a0a5f446a53ad2f02bd02e37b0587478d5d43aaf8d703b1cfcc448f751.js"></script>
+    </head>
+    <body class="bg-background text-foreground antialiased">
+        <div id="root"></div>
+        <script src="/video-canvas/config.js"></script>
+    </body>
+</html>

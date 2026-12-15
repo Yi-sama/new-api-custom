@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunknewapi_web=self.rspackChunknewapi_web||[]).push([[7919],{52098(e,s,n){n.r(s);let p=n(68893).GN;n.d(s,{},{component:p})}}]);

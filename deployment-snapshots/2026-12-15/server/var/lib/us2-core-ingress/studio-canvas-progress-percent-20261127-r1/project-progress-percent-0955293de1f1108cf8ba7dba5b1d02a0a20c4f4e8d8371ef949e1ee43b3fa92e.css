@@ -1,0 +1,58 @@
+.canvas-node-loading-ring {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 3px solid;
+    border-radius: 50%;
+}
+
+.canvas-node-loading-label {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.canvas-node-progress-row {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6ch;
+    align-items: center;
+    gap: 8px;
+    width: min(84%, 232px);
+    font-size: 13px;
+    line-height: 18px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.canvas-node-progress-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+}
+
+.canvas-node-progress-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.canvas-node-progress-percent {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .canvas-node-progress-track > span {
+        transition: width 240ms ease-out;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .canvas-node-loading-ring {
+        animation: none;
+    }
+}

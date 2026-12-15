@@ -1,0 +1,23 @@
+.msg-ai-card-top.warning { background: #d5ad48; opacity: .75; }
+.studio-issue-node { box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px; font-size: 12px; text-align: left; user-select: text; }
+.studio-issue-node > * { flex-shrink: 0; }
+.studio-issue-node p { margin: 0; white-space: pre-wrap; line-height: 1.6; overflow-wrap: anywhere; }
+[data-studio-issue=warning] > strong, [data-studio-issue=warning] > div:first-child > svg { color: #cda544; }
+[data-studio-issue=error] > strong, [data-studio-issue=error] > div:first-child > svg { color: var(--destructive, #e16a6a); }
+.studio-issue-action { display: inline-flex; align-items: center; gap: 6px; border: 1px solid currentColor; border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+.studio-issue-action svg { width: 14px; height: 14px; }
+.studio-issue-details { width: 100%; min-width: 0; margin-top: 8px; font-size: 12px; text-align: left; }
+.studio-issue-details summary { cursor: pointer; opacity: .75; }
+.studio-issue-details pre { max-height: 160px; margin: 8px 0 0; padding: 8px; border: 1px solid currentColor; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; font-size: 11px; line-height: 1.5; user-select: text; }
+[data-generation-failure] { box-sizing: border-box; min-width: 0; overflow: hidden; }
+[data-generation-failure] > div:first-child { flex-shrink: 0; }
+[data-generation-failure] [data-canvas-no-zoom] { min-width: 0; scrollbar-gutter: stable; touch-action: pan-y; }
+[data-generation-failure] .studio-issue-details pre { max-height: none; overflow: visible; }
+.studio-issue-node strong, [data-generation-failure] > div:first-child > span { overflow-wrap: anywhere; }
+.msg-ai-card .msg-gen-label { align-items: flex-start; min-width: 0; }
+.msg-ai-card .msg-gen-label > span { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.msg-ai-card .msg-generating { min-width: 0; }
+#noticeText { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+#pendingCheck { display: none; }
+[data-generation-failure] .studio-issue-details summary { line-height: 1.6; }
+[data-generation-failure] section + section { margin-top: 12px; }

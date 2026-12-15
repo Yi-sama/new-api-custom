@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>模型广场 · 每个顶尖模型，都有它最合适的价格 · YisamaAPI</title>
+<link rel="canonical" href="https://api.yisama.asia/pricing" />
+<link rel="icon" href="/site/media/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site/styles.css?v=auth-20261028-1" />
+<script src="/site/auth.js?v=20261101-mode-v3" defer></script>
+<link rel="stylesheet" href="/site/pricing/plaza.css?v=price-history-20261210" />
+<link rel="stylesheet" href="/site/pricing/cache-prices-20261209.css" />
+<link rel="stylesheet" href="/site/pricing/point-tariff-20261210.css" />
+<link rel="stylesheet" href="/site/pricing/video-requirements-20261109.css" />
+<link id="ys-navigation-css" rel="stylesheet" href="/site/navigation.css?v=20261106-1" />
+<script src="/site/nav-bridge.js?v=nav-20261109-shop-2" defer></script>
+<script src="/site/analytics.js?v=20261113-1" defer></script>
+<link rel="stylesheet" href="/site/pricing/plaza-video-families-a29c522fee5cf8921612e95cf61e88867b01e3b5d4892d126007a121381b8a98.css" />
+</head>
+<body class="plaza">
+
+<header class="nav is-solid" data-nav>
+  <a class="brand" href="/">
+    <img src="/site/media/logo.png" alt="" width="28" height="28" />
+    <span>YisamaAPI</span>
+  </a>
+  <div data-ys-nav-mount></div>
+  <div class="nav__actions" data-auth-state="checking" aria-busy="true">
+    <a class="nav__login" href="/sign-in">登录</a>
+    <a class="btn btn--ring btn--sm" href="/sign-up"><span>注册</span></a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 开头：标题 + 比价计算器 ============ -->
+<section class="ph">
+  <div class="ph__copy">
+    <p class="eyebrow"><span class="mono">比价</span>模型广场 · <span data-total>—</span> 个模型</p>
+    <h1 class="ph__title">每个顶尖模型，<br /><span class="dim">都有它</span><br /><span class="grad">最合适的价格。</span></h1>
+    <dl class="ph__facts">
+      <div><dt>官方价更新</dt><dd class="mono" data-checked>—</dd></div>
+      <div><dt>价格单位</dt><dd>统一 USD · 美元</dd></div>
+    </dl>
+  </div>
+
+  <aside class="chg" data-chg aria-label="最近调价">
+    <div class="chg__head">
+      <span class="chg__dot"></span>
+      <span class="chg__title">最近调价</span>
+      <span class="chg__sum" data-chg-sum></span>
+    </div>
+    <div class="chg__range" role="tablist" aria-label="时间范围">
+      <button type="button" data-range="7" aria-pressed="true">7 天</button>
+      <button type="button" data-range="30" aria-pressed="false">30 天</button>
+      <button type="button" data-range="0" aria-pressed="false">全部</button>
+    </div>
+    <ol class="chg__list" data-chg-list></ol>
+    <p class="chg__foot" data-chg-status>正在读取调价记录。</p>
+  </aside>
+</section>
+
+<!-- ============ 筛选条 ============ -->
+<div class="bar" data-bar>
+  <div class="bar__inner">
+    <div class="bar__kinds" role="tablist" aria-label="模型类型" data-kinds></div>
+    <div class="bar__vendor-nav">
+      <button class="bar__vendor-arrow" type="button" data-vendor-scroll="-1" aria-label="向左查看厂商" title="向左查看厂商" aria-controls="vendor-list" disabled>&#8249;</button>
+      <div class="bar__vendors" id="vendor-list" data-vendors aria-label="厂商"></div>
+      <button class="bar__vendor-arrow" type="button" data-vendor-scroll="1" aria-label="向右查看厂商" title="向右查看厂商" aria-controls="vendor-list" disabled>&#8250;</button>
+    </div>
+    <label class="bar__search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      <input type="search" placeholder="搜模型名" data-search />
+    </label>
+  </div>
+</div>
+
+<!-- ============ 价目表 ============ -->
+<section class="ledger" data-ledger aria-live="polite">
+  <div class="ledger__cols" aria-hidden="true">
+    <span>模型</span><span>官方价</span><span>本站价</span><span>24h 成功率</span><span></span>
+  </div>
+  <p class="ledger__empty" data-sync-error role="alert" hidden>价格同步暂时失败，请稍后重试。</p>
+  <div data-list></div>
+  <p class="ledger__empty" data-empty hidden>没有找到这个模型，换个词试试。</p>
+</section>
+
+<section class="method">
+  <h2>这页的价格怎么来的</h2>
+  <ol>
+    <li><b>本站价</b>：实时读取后台的模型倍率和分组倍率，统一按美元（USD）计价。同一个模型在多个分组里有售时，列表显示最便宜的付费分组，点开可以看全部分组。生图按实际返回的图片张数结算。</li>
+    <li><b>官方价</b>：采用已核对的厂商常规基础价，不展示 Batch、低峰等折扣档。文本输入按缓存未命中计算，长上下文、地区等条件以详情标注为准；缺少对应报价时留空，不使用镜像报价。图片按标注尺寸、质量展示预估区间。详情附来源和各模型的核对日期。</li>
+    <li><b>24h 成功率</b>：统计最近 24 小时的请求结果，重试去重、跨分组合并；视频包含提交失败，生成中暂不计入。历史记录永久保留，短条显示不限时间的最近 60 次结果。每分钟更新。</li>
+  </ol>
+</section>
+
+</main>
+
+<!-- ============ 详情抽屉 ============ -->
+<div class="drawer" data-drawer hidden>
+  <div class="drawer__scrim" data-close></div>
+  <article class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="dr-name">
+    <button class="drawer__x" data-close aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <div data-drawer-body></div>
+  </article>
+</div>
+
+<footer class="foot">
+  <div class="brand"><img src="/site/media/logo.png" alt="" width="22" height="22" /><span>YisamaAPI</span></div>
+  <p>© 2026 YisamaAPI · 基于 New API</p>
+  <nav><a href="/">主页</a><a href="https://ocnakk5bgrbz.feishu.cn/wiki/HZE0wQ5pBiJunZk9HKqcliTOnj2">文档</a></nav>
+</footer>
+
+<script type="module" src="/site/pricing/plaza-video-families-ab176d5f21d4884b9f0a28544a99fa16693ad82da330f1eabe135a8899367848.js"></script>
+</body>
+</html>

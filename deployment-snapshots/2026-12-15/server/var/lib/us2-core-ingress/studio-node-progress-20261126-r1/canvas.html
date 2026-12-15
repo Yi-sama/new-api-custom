@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN" class="font-sans">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="一个无限画布创作工具" />
+        <link rel="icon" href="/video-canvas/logo.svg" />
+        <title>无限画布</title>
+        <link rel="stylesheet" href="/video-canvas/canvas-tabs.css" />
+        <script defer src="/video-canvas/canvas-tabs.js"></script>
+        <script>
+            try {
+                var s = JSON.parse(localStorage.getItem("infinite-canvas:theme_store") || "{}");
+                var t = s.state && s.state.theme === "light" ? "light" : "dark";
+                document.documentElement.classList.toggle("dark", t === "dark");
+                document.documentElement.style.colorScheme = t;
+            } catch (e) {}
+        </script>
+      <meta name="studio-canvas-prewarm" content="app-progress-73a92e4313c7c34270ede4aeba7f8966f5c0bdcc29c7a521b5cb6486ed02c5a0.js use-theme-store-BrDbkktA.js app-DyMoyy8R.css">
+      <script type="importmap">{"imports":{"/video-canvas/history-source-dist-20261124-r1/app-Bs7xdifU.js":"/video-canvas/history-source-dist-20261124-r1/app-progress-73a92e4313c7c34270ede4aeba7f8966f5c0bdcc29c7a521b5cb6486ed02c5a0.js","/video-canvas/history-source-dist-20261124-r1/index-BYAO22kP.js":"/video-canvas/history-source-dist-20261124-r1/index-progress-5e21ea23e7216037eb2a8c15e16daf328ee3f6dfc1a5000cc8a453563c7be734.js","/video-canvas/history-source-dist-20261124-r1/project-LJfrpf9O.js":"/video-canvas/history-source-dist-20261124-r1/project-progress-2909150b0394a1333fd994bd4a5e6063c95e828e67a66f67b88bbdd7e68ee42f.js","/video-canvas/history-source-dist-20261124-r1/studio-library-B87ySCxE.js":"/video-canvas/history-source-dist-20261124-r1/studio-library-asset-polish-2c2345e00e380986d961188db70075959cb91595b4c2bc2ec9f8ab9a9d91c6de.js"}}</script>
+      <script type="module" crossorigin src="/video-canvas/history-source-dist-20261124-r1/index-progress-5e21ea23e7216037eb2a8c15e16daf328ee3f6dfc1a5000cc8a453563c7be734.js"></script>
+    </head>
+    <body class="bg-background text-foreground antialiased">
+        <div id="root"></div>
+        <script src="/video-canvas/config.js"></script>
+    </body>
+</html>

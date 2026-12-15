@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunknewapi_web=self.rspackChunknewapi_web||[]).push([[9345],{58552(e,s,a){a.r(s);var k=a(68171),r=a(21502),t=a(56085);a.d(s,{},{component:()=>(0,k.jsx)(r.rk,{ticketId:t.q.useParams().ticketId})})}}]);
